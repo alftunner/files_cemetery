@@ -11,7 +11,10 @@ import (
 func main() {
 	conf := config.Load()
 
-	h := handlers.Handlers{}
+	h := handlers.Handlers{
+		StorageDir:    conf.StorageDir,
+		MaxUploadSize: conf.MaxUploadSize,
+	}
 
 	handler := httpapi.NewRouter(h)
 

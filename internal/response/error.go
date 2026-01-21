@@ -23,3 +23,7 @@ func BadRequest(writer http.ResponseWriter, message string) {
 func InternalServerError(writer http.ResponseWriter, message string) {
 	WriteError(writer, http.StatusInternalServerError, "internal_server_error", message)
 }
+
+func EntityTooLarge(writer http.ResponseWriter, message string) {
+	WriteError(writer, http.StatusRequestEntityTooLarge, "request_body_too_large", message)
+}
